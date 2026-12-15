@@ -1,6 +1,6 @@
 # Literature review: prior work for the EvoRTGS claims
 
-Review dated 18 November 2026, with a second pass through open scholarly APIs the same day and a third, manual Google Scholar pass on 20 November. Working notes with full search logs are in
+Review dated 18 November 2026, with a second pass through open scholarly APIs the same day, a third, manual Google Scholar pass on 20 November, and a fourth, five-database pass with a 110-work evidence table on 23 November. Working notes with full search logs are in
 [literature_notes/](literature_notes/). Changes made to REPORT.md and PROJECT.md
 as a result are recorded in PROJECT.md (D30).
 
@@ -357,6 +357,99 @@ Each DOI was checked in Crossref; contents below are from the abstracts only.
 Consequence: the claim that a gate is useful where only budget-balanced
 instruments are feasible was already weak against this literature, and the
 audit's counterexample (equal output sharing) removes it in our model.
+
+## Fourth pass: five-database search and evidence table (23 November 2026)
+
+This pass was run outside the repository against `5cb8c1a`, before E13 was
+registered. It shaped E13's design. Full notes, the 110-work evidence table and
+the database ledger with reproducible query URLs are in
+[literature_notes/followup_evidence_2026-11.md](literature_notes/followup_evidence_2026-11.md).
+
+**Question.** Does a Kantian acceptance gate improve welfare over a feasible,
+exactly budget-balanced transfer when agents bear action-dependent costs
+outside the shared ledger?
+
+**Search.** Five sources were queried directly:
+
+| Source | Hits reported | Captured |
+|---|---:|---:|
+| OpenAlex | 4 927 | 25 |
+| Semantic Scholar | 475 | 475 |
+| dblp | 55 | 25 |
+| IEEE Xplore | 322 | 25 |
+| ACM Digital Library | 345 | 20 |
+
+* **Flow.** 570 captured records became 502 unique works after removing
+  duplicates and versions. Of those, 455 were excluded, 4 were held back for
+  thin primary detail, and 43 were included.
+* **Supplementary searches.** Kantian-theory and credit-assignment searches,
+  and the earlier 42-work review, add further works.
+* **The table.** It merges all of these into 110 works.
+* **Limits.** One screener, bounded first-page captures (except Semantic
+  Scholar), no prospective registration and no meta-analysis. It is not a
+  formal systematic review.
+
+**Citation check (done here).** Every one of the 110 works was checked against
+a publisher, DOI or index record. All exist, and 107 were confirmed by title.
+For three, the record could not be reached: Yang, Yang and Zhang (AAMAS 2023),
+Kurata (2019) and Xu (2013, SSRN). They are kept as cited but not confirmed.
+The two Sloev and Lianos arXiv identifiers, 2606.21931 and 2610.28180, resolve
+to the papers named.
+
+**What it found.** No included study makes the full comparison: an adaptive
+Kantian gate against a feasible balanced transfer, with private costs, under
+matched information. "Not found in this review" is the most it supports. The
+closest work:
+
+* **Holmström (1982)** [full]. Budget-balanced output sharing cannot reach
+  first best when effort is private and unobservable. This is the reason E13
+  added private effort.
+* **Roemer and Silvestre (2023)**, *Kant and Lindahl*, Scand. J. Econ. 125(2)
+  [full, 2021 Cowles working paper]. Multiplicative Kantian equilibrium equals
+  balanced linear cost-share equilibrium in static public-good economies. This
+  is a formal link between universalization and budget-balanced cost sharing,
+  with no learning, hidden actions or realized transfers.
+* **Zheng et al. (2022)**, *The AI Economist*, Sci. Adv. [full]. A learned tax
+  redistributed exactly each period, with labor disutility borne separately by
+  each agent. This is a learned balanced instrument with private costs, but it
+  has no Kantian gate.
+* **Haupt et al. (2024)** [full] and **Willis et al. (2024)** [full]. Zero-sum
+  contracts on contractible signals, and minimal reward transfers. These are
+  E13's balanced comparators in learning form, without private costs outside
+  the transfer.
+* **Hua et al. (2025)**, LOPT [full], and **Danassis et al. (2026)**, JAAMAS
+  [full]. Learned Pigouvian taxes and prices with budget or effort terms, under
+  different information access.
+* **Sarkisian (2017)**, Games 8(3) [full]. Contracts for two agents with
+  Kantian preferences and costly effort. These are principal-designed contracts
+  with fixed preferences, not a gate against transfers.
+* **Leibo et al. (2021)**, Melting Pot [full]. Tests universalization as N
+  copies of one policy. It also shows the failure mode: specialised,
+  complementary policies score low under literal cloning. This is relevant to
+  role-conditioned gates.
+* **Sloev and Lianos (2026)**, *Three Barriers* [full, arXiv v1]. With unequal
+  endowments, the poorer agent loses from multiplicative Kantian cooperation
+  once the endowment ratio exceeds 5/4. The choice of scale also changes the
+  equilibrium. This fits E10's unequal-exposure distortion and E11's scale
+  sensitivity.
+* **Difference rewards and counterfactual credit** (Wolpert and Tumer 2001;
+  Agogino and Tumer 2008; Foerster et al. 2018; Castellini et al. 2022). These
+  give each agent a learning signal, not a balanced payment. Turning them into
+  transfers needs a contractible estimate of each agent's effect and a
+  settlement rule. E13's direct charge and centred contract are of this kind.
+
+**Consequence for E13.**
+* The design follows from this pass:
+  - private effort outside the ledger, after Holmström;
+  - comparators tuned on development data, including a zero-sum contract on a
+    verifiable signal, after Haupt et al.;
+  - the error in each agent's incentive measured as a secondary outcome.
+* E13's result, that a balanced direct charge beats the gate, is consistent
+  with this literature. A balanced instrument on a verifiable signal of the
+  hidden action escapes Holmström's obstruction.
+* Two items should be cited when the work is written up: the Roemer–Silvestre
+  equivalence as the static counterpart, and the AI Economist as prior
+  balanced redistribution with private costs.
 
 ## Google Scholar queries for the owner
 

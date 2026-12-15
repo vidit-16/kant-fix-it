@@ -285,6 +285,20 @@ What changed:
   * Still wanted through the library: Gavidia-Calderon et al. (2020), Eichner
     and Pethig (2022), Nellen (2019), Alger and Weibull (2016). Saved copies
     go in `literature_pdfs/`, which is not committed.
+* **Five-database pass (23 November 2026).** OpenAlex, Semantic Scholar,
+  dblp, IEEE Xplore and ACM DL; 502 unique works screened, 43 included, and a
+  merged evidence table of 110 works
+  ([LITERATURE_REVIEW.md](LITERATURE_REVIEW.md), fourth pass).
+  * Every work was checked against a primary record: all exist, 107 confirmed
+    by title, 3 unreachable.
+  * Closest new items:
+    - Roemer and Silvestre (2023): multiplicative Kantian equilibrium equals
+      balanced linear cost sharing (static);
+    - Zheng et al. (2022): a learned, exactly redistributed tax with private
+      labour cost;
+    - Sarkisian (2017): Kantian agents with costly effort under contracts.
+  * The central gap still holds as "not found in this review". The pass set
+    E13's design (D39).
 
 ## 4. System
 
@@ -963,6 +977,7 @@ verified shortcut load; the contract, not selected, has no confirmatory estimate
 | D38 | Does E11's verdict survive its corrections? | Yes (E12, pre-registered, `38d1e4f`). All four predictions held; the ambient tax stays clearly cheaper than the best of eleven valid variants, by less than the practical margin, as in E11 |
 | D39 | Reopen the research? | Yes, for one pre-registered study, E13: off-ledger effort breaks the pooling/ambient equivalence, so the gate is compared again with the strongest tested budget-balanced transfers (tuned pooling, a direct load charge with balanced rebate, a centred externality contract) and separately with the ambient tax. Calibration, selection and confirmation are staged; fresh seeds 3000-3019 and a fresh holdout block. Owner's decision, 23 November 2026 |
 | D40 | Does the gate beat budget-balanced transfers when effort is off the ledger? | No (E13, pre-registered, `945b6ec`/`d98ac2a`). Equal sharing falls behind the gate as predicted, but a tuned direct charge on verified shortcut load with equal rebate beats the gate by 0.0030 and 0.0034; the kill criterion is met and the line closes again. Next: the journal paper |
+| D41 | Does the five-database pass change the gap or the results? | No. 110 works, all checked to exist; the matched adaptive gate-versus-balanced-transfer comparison was not found. Roemer and Silvestre (2023) and Zheng et al. (2022) to be cited in the paper as the closest prior work (§3.5) |
 | D37 | Unequal noise filters across gates? | No issue. With `min_t = 0` in every confirmatory study no gate filters; E7 used only gates that apply the filter. Raised while checking the review and retracted |
 
 ## 7. Unresolved questions and next steps

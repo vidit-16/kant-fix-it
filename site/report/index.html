@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report: acceptance gates versus prices</title>
-<meta name="description" content="Acceptance gates versus prices for co-evolving agents: five pre-registered studies in two environments. Full report by Vidit Choudhary.">
+<meta name="description" content="Acceptance gates versus prices for co-evolving agents: six pre-registered studies in two environments. Full report by Vidit Choudhary.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Acceptance gates versus prices: full report">
 <meta property="og:description" content="Five pre-registered studies of whether a conscience or a price keeps self-improving agents from wrecking a shared system.">
@@ -42,6 +42,7 @@
 <li><a href="#44-unequal-exposure-e10">4.4 Unequal exposure (E10)</a></li>
 <li><a href="#45-robustness-to-the-units-of-universalization-e11">4.5 Robustness to the units of universalization (E11)</a></li>
 <li><a href="#46-equal-output-sharing-post-hoc-independent-review">4.6 Equal output sharing (post hoc, independent review)</a></li>
+<li><a href="#47-effort-off-the-ledger-e13">4.7 Effort off the ledger (E13)</a></li>
 </ul>
 </li>
 <li><a href="#5-registered-predictions-and-outcomes">5. Registered predictions and outcomes</a></li>
@@ -53,7 +54,7 @@
 </ul></nav>
   <article class="report">
     <p class="kicker">Full report</p>
-    <h1>Acceptance gates versus prices for co-evolving agents: five pre-registered studies in two environments</h1>
+    <h1>Acceptance gates versus prices for co-evolving agents: six pre-registered studies in two environments</h1>
     <p class="by">Vidit Choudhary</p>
     <details class="toc-mini"><summary>Contents</summary><ul>
 <li><a href="#abstract">Abstract</a></li>
@@ -72,6 +73,7 @@
 <li><a href="#44-unequal-exposure-e10">4.4 Unequal exposure (E10)</a></li>
 <li><a href="#45-robustness-to-the-units-of-universalization-e11">4.5 Robustness to the units of universalization (E11)</a></li>
 <li><a href="#46-equal-output-sharing-post-hoc-independent-review">4.6 Equal output sharing (post hoc, independent review)</a></li>
+<li><a href="#47-effort-off-the-ledger-e13">4.7 Effort off the ledger (E13)</a></li>
 </ul>
 </li>
 <li><a href="#5-registered-predictions-and-outcomes">5. Registered predictions and outcomes</a></li>
@@ -83,14 +85,18 @@
 </ul></details>
 
 <p>Final report of the gates line, 18 November 2026, corrected 23 November 2026
-after an independent review (§4.5, §4.6). Status: single-site, not peer
+after an independent review (§4.5, §4.6) and extended the same day with a
+sixth pre-registered study, E13 (§4.7). Status: single-site, not peer
 reviewed; an independent reviewer re-ran 120 headline runs and reproduced them
 exactly, but the results are not independently replicated. The audit trail, decision log and per-study detail
 are in <a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PROJECT.md">PROJECT.md</a>. The frozen protocols are
 <a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION.md">PREREGISTRATION.md</a> (E1–E6),
 <a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E8.md">PREREGISTRATION_E8.md</a>,
-<a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E9.md">PREREGISTRATION_E9.md</a> and
-<a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E10.md">PREREGISTRATION_E10.md</a>.</p>
+<a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E9.md">PREREGISTRATION_E9.md</a>,
+<a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E10.md">PREREGISTRATION_E10.md</a>,
+<a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E11.md">PREREGISTRATION_E11.md</a>,
+<a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E12.md">PREREGISTRATION_E12.md</a> and
+<a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E13.md">PREREGISTRATION_E13.md</a>.</p>
 <h2 id="abstract">Abstract</h2>
 <p>Self-improving agent systems share a propose–evaluate–accept loop. When
 several such loops share an environment, each accepted change alters the
@@ -99,7 +105,7 @@ their owner can be bad for everyone. We ask whether the <em>acceptance rule</em>
 alone can correct this, and whether it can do so better than a charge on the
 externality that an operator could levy instead. Proposals, search budget and
 environment are identical across arms; only the gate, or the price the agents
-face, differs. Five pre-registered studies and a pre-registered corrected rerun (4 430
+face, differs. Six pre-registered studies and a pre-registered corrected rerun (4 810
 confirmatory run records, some of them shared between studies, 20 paired
 seeds each, held-out evaluation scenarios) were run in two environments.</p>
 <p>In a stylized real-time gross settlement network (E1–E6, E8), private gates
@@ -133,6 +139,15 @@ this model it makes exactly the same decisions as the level-1 ambient tax
 (identical trajectories, verified), so that conditional role for the gate does
 not hold here (§4.6). Several registered predictions failed; they are listed
 in §5.</p>
+<p><strong>Effort off the ledger (E13, pre-registered).</strong> Equal sharing works here
+only because agents bear no private costs. E13 gave every agent a private
+effort cost for avoiding shortcuts, which breaks that equivalence, and
+compared the gate again with the strongest budget-balanced transfers we could
+tune on development data. A direct charge on each agent's verified shortcut
+load, rebated equally, beat the Kantian gate in both effort-on cells (by
+0.0030 and 0.0034; familywise intervals entirely below −0.002), so the
+registered kill criterion was met: the gate-advantage line is closed for
+budget-balanced settings as well (§4.7).</p>
 <h2 id="1-question">1. Question</h2>
 <p>Systems that improve themselves by proposing changes, scoring them and keeping
 the ones that score well are now common (for example CORAL, Qu et al. 2026;
@@ -852,9 +867,175 @@ close to reward-transfer schemes studied for learning agents (Willis et al.
   costs or benefits outside the shared ledger. If agents bore private costs,
   such as effort or compute, equal sharing would give each only one <em>n</em>th of
   the gain from bearing them, the team problem Holmström identified, while the
-  ambient tax would not. Whether a gate helps in that setting is open and
-  would need its own registered study.</li>
+  ambient tax would not. Whether a gate helps in that setting was tested in
+  its own registered study, E13 (§4.7).</li>
 </ul>
+<h3 id="47-effort-off-the-ledger-e13">4.7 Effort off the ledger (E13)</h3>
+<p>Protocol <a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PREREGISTRATION_E13.md">PREREGISTRATION_E13.md</a>, frozen with its
+code, analysis and tests at <code>945b6ec</code> before any run. The study was decided
+after §4.6 was known. Every agent now pays a private effort cost
+0.15 · (module capacity) · (1 − s)² for keeping its shortcut level s low. The
+cost lands on the agent, never on the shared ledger, so equal output sharing
+(pool) no longer reproduces the ambient tax.</p>
+<p><strong>Staging.</strong> Everything tunable was fixed on development data before any
+confirmatory run:
+* calibration (seeds 2000–2019) chose the contract's anchor and the direct
+  charge's scale;
+* selection (seeds 2100–2119) picked, per skew, the best <em>strict</em>
+  (budget-balanced) comparator among pool, a direct load charge with equal
+  rebate, its role-weighted variant and a centred externality contract, at six
+  levels, and the best ambient-tax level;
+* the lock was committed at <code>d98ac2a</code>.</p>
+<p>Confirmation used fresh seeds 3000–3019 and a fresh holdout block (indices
+1 000 000–1 000 099 in every family; E1–E12 used 0–99). There were 380
+confirmatory and 160 sensitivity runs, all at <code>d98ac2a</code> with a clean tree.
+Every invariant held:
+* with effort off, pool and ambient learned identical profiles in 20/20 seeds
+  at both skews;
+* the largest strict balance residual was 5 × 10⁻¹⁴;
+* every run spent exactly 16 000 search simulations.</p>
+<p><strong>Primary contrasts</strong> (comparator − gate, effort on; negative favours the
+comparator; Bonferroni familywise 95 %, margin 0.002):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Comparator (locked)</th>
+<th>Δ</th>
+<th>Interval</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>skew 0</td>
+<td>direct charge, level 2</td>
+<td>−0.0030</td>
+<td>−0.0040 to −0.0021</td>
+<td>comparator advantage</td>
+</tr>
+<tr>
+<td>skew 1.5</td>
+<td>direct charge, level 1</td>
+<td>−0.0034</td>
+<td>−0.0045 to −0.0022</td>
+<td>comparator advantage</td>
+</tr>
+<tr>
+<td>skew 0</td>
+<td>ambient tax, level 1.5</td>
+<td>−0.0020</td>
+<td>−0.0032 to −0.0008</td>
+<td>inconclusive</td>
+</tr>
+<tr>
+<td>skew 1.5</td>
+<td>ambient tax, level 1</td>
+<td>−0.0026</td>
+<td>−0.0035 to −0.0017</td>
+<td>inconclusive</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kill criterion met.</strong> The strict comparator's upper bound is −0.0021 and
+−0.0022, both below +0.002. So the gate does not beat budget-balanced
+transfers even with effort off the ledger, and the tuned direct charge beats
+it by more than the margin in both cells. Both ambient intervals lie wholly
+below zero, but each crosses −0.002, so by the registered rule they are
+inconclusive, not a practical advantage.</p>
+<p><strong>Secondary tests</strong> (Holm over three, one-sided): all supported.
+* <strong>S1.</strong> Effort widens the pool − ambient gap: +0.0069, p_Holm &lt; 10⁻¹⁰.
+* <strong>S2.</strong> With effort on, unequal exposure widens the gate − ambient gap:
+  +0.0031, p_Holm = 4 × 10⁻⁶.
+* <strong>S3.</strong> Marginal-incentive error (|c·Δown − ΔW|) is smaller than pool's for
+  both the direct charge and the contract: pool 1.23, direct 0.57 and 0.13,
+  contract 0.09, against 0 for the ambient tax, at skews 0 and 1.5;
+  p_Holm &lt; 10⁻¹⁰.</p>
+<p><strong>Directional predictions</strong> (plain 95 % intervals):
+* <strong>D1</strong> held: the gate beats pool by 0.0074 (0.0048 to 0.0099) and 0.0043
+  (0.0030 to 0.0056).
+* <strong>D2</strong> held: the ambient comparator beats the gate by 0.0020 (0.0011 to
+  0.0029) and 0.0026 (0.0019 to 0.0033).
+* <strong>D3</strong> held.</p>
+<p>No prediction was registered for the primary strict contrasts.</p>
+<p><strong>Descriptive.</strong> Holdout cost with effort on:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>private</th>
+<th>gate</th>
+<th>pool</th>
+<th>ambient 1</th>
+<th>ambient (locked)</th>
+<th>direct (locked)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>skew 0</td>
+<td>0.2392</td>
+<td>0.2341</td>
+<td>0.2414</td>
+<td>0.2345</td>
+<td>0.2321</td>
+<td><strong>0.2310</strong></td>
+</tr>
+<tr>
+<td>skew 1.5</td>
+<td>0.1986</td>
+<td>0.1841</td>
+<td>0.1883</td>
+<td>0.1815</td>
+<td>= ambient 1</td>
+<td><strong>0.1807</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Agents worse off than going private</strong> (cost including settlement):</li>
+<li>direct charge: none at skew 0, 18 % at skew 1.5;</li>
+<li>gate: 30 % and 13 %;</li>
+<li>pool: 63 % and 50 %;</li>
+<li>ambient tax: every agent, because it is a tax.</li>
+<li><strong>Largest single settlement</strong>, as a share of nominal value: 0.03 for the
+  direct charge, 0.23–0.35 for pool, 1.2–1.9 for the ambient tax.</li>
+</ul>
+<p><strong>Sensitivities</strong> (labelled, outside inference). All six intervals lie
+entirely below zero:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>skew 0</th>
+<th>skew 1.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>peer noise (SD 0.1)</td>
+<td>−0.0028 (inconclusive)</td>
+<td>−0.0036 (comparator advantage)</td>
+</tr>
+<tr>
+<td>settlements capped at 10 % of nominal</td>
+<td>−0.0030 (inconclusive)</td>
+<td>−0.0034 (comparator advantage)</td>
+</tr>
+<tr>
+<td>gate given the contract's compute (M = 48)</td>
+<td>−0.0023 (inconclusive)</td>
+<td>−0.0023 (inconclusive)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The direct charge's lead keeps its sign under each. It clears the margin only
+in the noise and cap runs at skew 1.5.</p>
+<p><strong>Caveats.</strong>
+* The direct charge needs each agent's shortcut load to be verified, which E9's
+  concealment arms showed can be gamed. E13 assumes verification works.
+* The contract was a candidate at selection (validation 0.2377 and 0.1832) but
+  was not chosen, so it has no confirmatory estimate.</p>
 <h2 id="5-registered-predictions-and-outcomes">5. Registered predictions and outcomes</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -1030,6 +1211,36 @@ close to reward-transfer schemes studied for learning agents (Willis et al.
 <td>V4 corrected variants agree with linear at skew 0</td>
 <td>Held</td>
 </tr>
+<tr>
+<td>E13</td>
+<td>Primary: gate against the locked strict comparator (no direction predicted)</td>
+<td>Comparator advantage in both cells; <strong>kill criterion met</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>D1 gate beats pool with effort on</td>
+<td>Held (+0.0074, +0.0043)</td>
+</tr>
+<tr>
+<td></td>
+<td>D2 ambient comparator beats gate with effort on</td>
+<td>Held (−0.0020, −0.0026); inconclusive against the margin in the primary test</td>
+</tr>
+<tr>
+<td></td>
+<td>D3 / S1 effort widens pool − ambient gap</td>
+<td>Held</td>
+</tr>
+<tr>
+<td></td>
+<td>D3 / S2 unequal exposure widens gate − ambient gap</td>
+<td>Held</td>
+</tr>
+<tr>
+<td></td>
+<td>D3 / S3 direct charge and contract beat pool on marginal error</td>
+<td>Held</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="6-discussion">6. Discussion</h2>
@@ -1065,9 +1276,11 @@ fails and the gate is the best option. That was wrong for this model: equal
 output sharing is budget-balanced, needs only shipped output, and does as well
 as the ambient tax (§4.6). The comparison set was incomplete, against our own
 rule to include the strongest instrument an operator could realistically use.
-The gate therefore has no role in these models. A role could exist where
-agents bear private costs, where risk aversion or collusion matter, or where
-transfers are capped; these studies hold all of them fixed.</p>
+The gate therefore has no role in these models. E13 then tested the first
+candidate for a role, private effort, which does break equal sharing: pool
+fell behind the gate as predicted, but a direct charge on verified shortcut
+load, rebated equally, beat the gate, and still did with settlements capped at
+10 % of nominal value (§4.7). Risk aversion and collusion remain untested.</p>
 <p><strong>What each rule needs to observe.</strong> The rules differ in information, and the
 matched search budget does not equalise that. Equal output sharing needs each
 module's shipped output. The ambient tax needs the incident losses that land
@@ -1106,9 +1319,15 @@ depends on which of these an operator can obtain.</p>
   corrected rerun E12 confirm this: the gate's cost moved by up to 0.02 across
   the scales tested, and the verdict held under all of them. Other scales were
   not tested.</li>
-<li><strong>Many tests, no multiplicity correction.</strong> Each study registered a family
-  of tests with no adjustment, and several verdicts lie close to the 0.002
-  practical margin. Those should be read as indicative.</li>
+<li><strong>Many tests, no multiplicity correction (E1–E12).</strong> Each of those studies
+  registered a family of tests with no adjustment, and several verdicts lie
+  close to the 0.002 practical margin; those should be read as indicative.
+  E13 corrected for multiplicity (Bonferroni for the primary contrasts, Holm
+  for the secondary tests).</li>
+<li><strong>E13 tunes its comparators but not the gate.</strong> The comparators were picked
+  as the best of many arms on development data. Confirmation on fresh seeds
+  and scenarios removes the selection bias from the estimates, but the gate
+  had only its fixed κ = 1 and, as a sensitivity, more compute.</li>
 <li><strong>E8 provenance.</strong> E8's protocol was frozen at <code>9729748</code>, but its runs carry
   the "dirty" flag: the analysis script was written while they started and was
   committed with the results (<code>0547687</code>). The simulation code did not change
@@ -1124,7 +1343,7 @@ depends on which of these an operator can obtain.</p>
   mechanism conceptually (§2); it was read in full after the review.</li>
 </ul>
 <h2 id="8-conclusion">8. Conclusion</h2>
-<p>Across two environments and five pre-registered studies, the acceptance gate
+<p>Across two environments and six pre-registered studies, the acceptance gate
 is a consequential design choice, but it is not a substitute for a
 well-chosen price. A price on the externality matches or beats every gate
 tested:</p>
@@ -1133,12 +1352,12 @@ tested:</p>
 <li>an ambient tax where it is not.</li>
 </ul>
 <p>In these models a budget-balanced transfer, equal sharing of output, does as
-well as the ambient tax (§4.6, post hoc), so we found no setting in which the
-gate is needed. That equivalence rests on agents having no private costs
-outside the shared ledger.</p>
-<p>The line is closed. Four things could reopen it, none of them in scope here:</p>
+well as the ambient tax (§4.6, post hoc). When agents bear private effort,
+equal sharing falls behind the gate, but a budget-balanced direct charge on
+verified shortcut load beats it (E13, pre-registered, kill criterion met). We
+found no setting in which the gate is needed.</p>
+<p>The line is closed. Three things could reopen it, none of them in scope here:</p>
 <ul>
-<li>agents with private costs, where equal sharing under-incentivises;</li>
 <li>risk-averse agents facing a noisy ambient charge;</li>
 <li>collusion against the ambient tax;</li>
 <li>open-ended action spaces, such as agents that edit real code under a
@@ -1148,7 +1367,7 @@ outside the shared ledger.</p>
 <h2 id="reproducibility">Reproducibility</h2>
 <p>Code, raw records and analysis scripts are in this repository; commands are
 in <a href="https://github.com/vidit-16/kant-fix-it/blob/main/docs/PROJECT.md#8-reproduce">PROJECT.md §8</a>. The confirmatory runs take about
-four hours on a laptop. Results are deterministic given the commit,
+five and a half hours on a laptop (E13 alone about 90 minutes). Results are deterministic given the commit,
 and the analysis scripts regenerate the result files exactly from the stored
 records.</p>
 <h2 id="references">References</h2>

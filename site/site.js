@@ -343,6 +343,23 @@ barChart(document.querySelector("#chartUnits"), {
   },
 });
 
+barChart(document.querySelector("#chartEffort"), {
+  ctlLabel: "Who gets hit", labels: ["Selfish", "Share output equally", "Tax the damage", "Charge verified coupling"],
+  colors: [C.grey, C.red, C.blue, C.blue],
+  why: [
+    "No rule. Shortcuts save effort and ship more, so agents take nearly all of them.",
+    "Every agent pays in or gets back the gap between its output and the average. It balances, but each agent keeps all of its own effort saving and only a sixth of the harm, so it leans towards shortcuts.",
+    "Each agent pays for the damage that lands on others. Not balanced: someone has to keep the money. Ahead of the conscience on average, but not by enough to call it.",
+    "Each agent pays for its verified coupling, and the money is shared out among the others, so it balances exactly. The cheapest system in both settings; the largest payment is about 3% of a module's output.",
+  ],
+  views: {
+    equal: { name: "All equal", min: -0.015, max: 0.004, fmt: (x) => (x > 0 ? "+" : "") + x.toFixed(4), values: [-0.0051, -0.0074, 0.0020, 0.0030],
+      note: "Welfare cost saved compared with a conscience (positive is better), held-out scenarios, 20 fresh seeds. The practical margin set in advance is 0.002." },
+    one: { name: "One takes most", min: -0.015, max: 0.004, fmt: (x) => (x > 0 ? "+" : "") + x.toFixed(4), values: [-0.0145, -0.0043, 0.0026, 0.0034],
+      note: "With one module taking most incidents, the conscience restrains the exposed agent and lets sheltered ones over-reach; the coupling charge keeps them close together." },
+  },
+});
+
 // grow charts in as they arrive
 const chartIO = "IntersectionObserver" in window && !REDUCED
   ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target._show(); e.target.classList.add("live"); chartIO.unobserve(e.target); } }), { threshold: 0.35 })
