@@ -58,8 +58,9 @@ budget-balanced charge can.
 
 ## How it was kept honest
 
-* Every confirmatory study was **pre-registered**: hypotheses, analysis code
-  and a decision rule were committed before the runs. The commit hashes cited
+* Every confirmatory study was **pre-registered**: hypotheses and a decision
+  rule were committed before the runs, and from E9 on the analysis code too
+  (for E1–E6 and E8 it was committed with or during the runs; see the report). The commit hashes cited
   in each protocol are the timestamps.
 * Pilots used separate seeds and a separate scenario split. Results are
   scored on held-out scenario families never seen during evolution.

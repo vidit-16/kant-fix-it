@@ -241,8 +241,10 @@ E9 and E10 add an equivalence margin of ±0.002.
   scenarios; a test checks this.
 * Cost regimes, budgets and price grids were chosen on separate pilot seeds
   and a separate scenario split.
-* Each protocol and its analysis script were committed before the
-  confirmatory runs.
+* Each protocol was committed before its confirmatory runs. From E9 on, the
+  analysis script was committed with the protocol. For E1–E6 the script
+  implementing the registered tests was committed with the results
+  (`14449fc`); for E8 it was written while the runs were starting.
 * Records carry the commit hash, and rerunning the analyses reproduces the
   reported results byte for byte.
 
