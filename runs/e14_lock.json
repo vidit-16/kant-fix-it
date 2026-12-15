@@ -1,0 +1,142 @@
+{
+ "e13_lock_direct": {
+  "0.0": {
+   "spec": {
+    "arm": "direct_2.0",
+    "kind": "direct",
+    "level": 2.0,
+    "role": false,
+    "anchor": "zero"
+   },
+   "scale": 4.9629264137096225
+  },
+  "1.5": {
+   "spec": {
+    "arm": "direct_1.0",
+    "kind": "direct",
+    "level": 1.0,
+    "role": false,
+    "anchor": "zero"
+   },
+   "scale": 4.5188591728248175
+  }
+ },
+ "selected": {
+  "0.0": {
+   "means": {
+    "gate_k0.5_linear_realized": 0.24233786255172998,
+    "gate_k1.0_linear_realized": 0.23316369158279673,
+    "gate_k0.5_logit": 0.24445311017495247,
+    "gate_k1.0_logit": 0.23285659786751536,
+    "visible_0.05": 0.238628689271619,
+    "visible_0.1": 0.23762115617286667,
+    "visible_0.25": 0.23662297333877008,
+    "visible_0.5": 0.23958050558794802,
+    "visible_1.0": 0.3723335084967737,
+    "visible_1.5": 0.3729949546724542,
+    "visible_2.0": 0.3734448303830428,
+    "visible_4.0": 0.3737778109877995,
+    "pool_0.25": 0.2384136377169507,
+    "pool_0.5": 0.2380192933841328,
+    "pool_1.0": 0.24240751149731365,
+    "pool_1.5": 0.3668396379879145,
+    "pool_2.0": 0.5600117346857042,
+    "pool_4.0": 0.5600117346857042
+   },
+   "tuned_gate": {
+    "arm": "gate_k1.0_logit",
+    "kind": "none",
+    "level": 1.0,
+    "kappa": 1.0,
+    "scale": "logit"
+   },
+   "best_visible": {
+    "arm": "visible_0.25",
+    "kind": "visible",
+    "level": 0.25,
+    "kappa": 0.0,
+    "scale": "linear_realized"
+   },
+   "menu": {
+    "arm": "visible_0.25",
+    "kind": "visible",
+    "level": 0.25,
+    "kappa": 0.0,
+    "scale": "linear_realized"
+   },
+   "edges": {
+    "best_visible": false,
+    "menu": false
+   },
+   "visible_hidden_share": {
+    "visible_0.05": 0.0018263614761359701,
+    "visible_0.1": 0.00234768583355404,
+    "visible_0.25": 0.006057160040020815,
+    "visible_0.5": 0.0471077753730607,
+    "visible_1.0": 0.99896346649334,
+    "visible_1.5": 0.9997742757960525,
+    "visible_2.0": 0.9999781995439629,
+    "visible_4.0": 0.9999544180724133
+   },
+   "expected_halfwidth_B": 0.0013865209567418156
+  },
+  "1.5": {
+   "means": {
+    "gate_k0.5_linear_realized": 0.18647513449488254,
+    "gate_k1.0_linear_realized": 0.1825670333671765,
+    "gate_k0.5_logit": 0.18603702586037635,
+    "gate_k1.0_logit": 0.18103820301774962,
+    "visible_0.05": 0.19704933381464587,
+    "visible_0.1": 0.19582281441489163,
+    "visible_0.25": 0.1919338061290119,
+    "visible_0.5": 0.18691495822976661,
+    "visible_1.0": 0.3513651746079129,
+    "visible_1.5": 0.3519399262175327,
+    "visible_2.0": 0.3526385435586859,
+    "visible_4.0": 0.35261813280733867,
+    "pool_0.25": 0.1973619849395397,
+    "pool_0.5": 0.19519391907208003,
+    "pool_1.0": 0.18821847612738618,
+    "pool_1.5": 0.4502731632073346,
+    "pool_2.0": 0.5445096350317671,
+    "pool_4.0": 0.5576656784254905
+   },
+   "tuned_gate": {
+    "arm": "gate_k1.0_logit",
+    "kind": "none",
+    "level": 1.0,
+    "kappa": 1.0,
+    "scale": "logit"
+   },
+   "best_visible": {
+    "arm": "visible_0.5",
+    "kind": "visible",
+    "level": 0.5,
+    "kappa": 0.0,
+    "scale": "linear_realized"
+   },
+   "menu": {
+    "arm": "visible_0.5",
+    "kind": "visible",
+    "level": 0.5,
+    "kappa": 0.0,
+    "scale": "linear_realized"
+   },
+   "edges": {
+    "best_visible": false,
+    "menu": false
+   },
+   "visible_hidden_share": {
+    "visible_0.05": 0.0004470481353635872,
+    "visible_0.1": 0.0010771191730201356,
+    "visible_0.25": 0.0012240117080442366,
+    "visible_0.5": 0.00869161788551633,
+    "visible_1.0": 0.9974623474263135,
+    "visible_1.5": 0.9993308020623598,
+    "visible_2.0": 0.9996434695180646,
+    "visible_4.0": 0.9998957360626722
+   },
+   "expected_halfwidth_B": 0.001872080093399197
+  }
+ }
+}

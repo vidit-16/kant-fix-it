@@ -149,3 +149,37 @@ def test_whole_pipeline_dry_run(tmp_path, monkeypatch):
     assert set(r["primary"]) == {"A_direct_minus_tuned_gate", "B_visible_only_minus_tuned_gate"}
     assert r["invariants"]["max_abs_strict_balance_residual"] < 1e-9
     assert set(r["decision"]) == {"Q1", "Q2"}
+
+
+def test_posthoc_stages_leave_registered_manifests_alone(tmp_path, monkeypatch):
+    """Declared post hoc check (docs/PREREGISTRATION_E14_ADDENDUM.md), dry run on pilot data."""
+    from evortgs import analysis_e14, analysis_e14_posthoc
+    monkeypatch.chdir(tmp_path)
+    Path("runs").mkdir()
+    Path("runs/e13_lock.json").write_text((ROOT / "runs/e13_lock.json").read_text())
+    for k, v in dict(DEV_SPLIT="pilot", CONFIRM_SPLIT="pilot", GENERATIONS=2,
+                     VALID_SEEDS=range(1000, 1003), CONFIRM_SEEDS=range(1003, 1006)).items():
+        monkeypatch.setattr(e14, k, v)
+
+    def stage(name, fn):
+        Path(fn).write_text("\n".join(json.dumps(e14.run_one(sp)) for sp in e14.experiments(name)))
+
+    stage("select", "runs/e14_select.jsonl")
+    e14.lock()
+    registered = e14.experiments("E14")
+    stage("phselect", "runs/e14_phselect.jsonl")
+    ph = e14.phlock()
+    assert e14.experiments("E14") == registered
+    assert len(e14.experiments("phselect")) == 3 * 2 * len(e14.PH_GRID)
+    stage("E14", "runs/E14.jsonl")
+    stage("E14posthoc", "runs/E14posthoc.jsonl")
+    for sp in e14.experiments("E14posthoc"):
+        assert ph["selected"][str(sp["skew"])]["new"] and sp["exp"] == "E14posthoc"
+    analysis_e14.main()
+    analysis_e14_posthoc.main()
+    r = json.loads(Path("runs/results_e14_posthoc.json").read_text())
+    assert set(r["contrasts"]) == {"0.0", "1.5"}
+    rec = json.loads(Path("runs/E14posthoc.jsonl").read_text().splitlines()[0]) \
+        if Path("runs/E14posthoc.jsonl").read_text().strip() else None
+    if rec:
+        assert rec["eval_split"] == e14.CONFIRM_SPLIT and rec["eval_start"] == e14.HOLDOUT_START

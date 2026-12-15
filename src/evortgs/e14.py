@@ -6,6 +6,12 @@ Protocol: docs/PREREGISTRATION_E14.md. Stages, each one JSON line per run:
     uv run python -m evortgs.e14 lock      # writes runs/e14_lock.json from the selection runs
     uv run python -m evortgs.e14 E14       # confirmatory seeds 4000-4019, fresh holdout block
 
+Post hoc, declared before any confirmatory run (docs/PREREGISTRATION_E14_ADDENDUM.md):
+
+    uv run python -m evortgs.e14 phselect  # visible charge at 0.6 and 0.7 on the selection seeds
+    uv run python -m evortgs.e14 phlock    # best visible level over the extended grid
+    uv run python -m evortgs.e14 E14posthoc  # that level on the confirmatory seeds, if new
+
 E13's code is not changed. Every arm runs the pinned search loop ``gates.evolve_env``
 (which E13's loop reproduces exactly; a test checks both), so arms differ only in the
 private cost an agent's gate reads and, for the gate, in kappa and the scale of "the
@@ -41,6 +47,8 @@ HOLDOUT_START = 2_000_000          # holdout split, fresh block (E9-E12 used 0-9
 GATES = ((0.5, "linear_realized"), (1.0, "linear_realized"), (0.5, "logit"), (1.0, "logit"))
 KANTIAN = "gate_k1.0_linear_realized"   # E13's gate
 VIS_GRID = (0.05, 0.1, 0.25, 0.5, 1.0, 1.5, 2.0, 4.0)
+PH_GRID = (0.6, 0.7)               # post hoc: between the last stable level and the collapse
+PH_LOCK = Path("runs/e14_posthoc_lock.json")
 POOL_GRID = e13.GRID
 GENERATIONS = 40
 M = 8
@@ -106,8 +114,9 @@ def train(sp):
 def run_one(sp: dict) -> dict:
     t0 = time.perf_counter()
     cfg, ecfg, mech, r = train(sp)
-    split = CONFIRM_SPLIT if sp["exp"] == "E14" else DEV_SPLIT
-    start = HOLDOUT_START if sp["exp"] == "E14" else VALID_EVAL_START
+    confirm = sp["exp"] in ("E14", "E14posthoc")
+    split = CONFIRM_SPLIT if confirm else DEV_SPLIT
+    start = HOLDOUT_START if confirm else VALID_EVAL_START
     ev = evaluate(cfg, r.profile, split=split, start=start)
     rep = e13.settlement_report(cfg, Mechanism(cfg, sp["kind"], sp["level"], scale=charge_scale(sp)),
                                 r.profile, split, start)
@@ -161,7 +170,48 @@ def experiments(which: str) -> list[dict]:
                     arms.append(spec("E14", seed, skew=skew, **sel["menu"]))
                 S += arms
         return S
+    if which == "phselect":
+        for seed in VALID_SEEDS:
+            for skew in SKEWS:
+                for lev in PH_GRID:
+                    S.append(spec("phselect", seed, skew=skew, arm=f"visible_{lev}", kind="visible", level=lev))
+        return S
+    if which == "E14posthoc":
+        ph = json.loads(PH_LOCK.read_text()) if PH_LOCK.exists() else {}
+        if "selected" not in ph:
+            raise SystemExit("post hoc selection is not locked")
+        for seed in CONFIRM_SEEDS:
+            for skew in SKEWS:
+                b = ph["selected"][str(skew)]
+                if b["new"]:
+                    S.append(spec("E14posthoc", seed, skew=skew, **b["spec"]))
+        return S
     raise SystemExit(f"unknown stage {which}")
+
+
+def phlock() -> dict:
+    """Post hoc: best visible level over the registered grid plus PH_GRID, on the selection
+    seeds, ties to the registered level. ``new`` marks a level not already confirmed."""
+    reg = [json.loads(x) for x in Path("runs/e14_select.jsonl").read_text().splitlines()]
+    ph = [json.loads(x) for x in Path("runs/e14_phselect.jsonl").read_text().splitlines()]
+    main_lock = json.loads(LOCK.read_text())
+    out = {"selected": {}}
+    for skew in SKEWS:
+        rows = {}
+        for r in reg + ph:
+            if r["skew"] == skew and r["kind"] == "visible":
+                rows.setdefault(r["arm"], []).append(r)
+        assert all(len(v) == len(VALID_SEEDS) for v in rows.values()), "incomplete post hoc runs"
+        means = {a: float(np.mean([score(r) for r in v])) for a, v in rows.items()}
+        order = [f"visible_{lev}" for lev in VIS_GRID + PH_GRID]
+        best = min(order, key=lambda a: (means[a], order.index(a)))
+        out["selected"][str(skew)] = {
+            "means": means, "hidden_share": {a: float(np.mean([hidden_share(r) for r in rows[a]]))
+                                             for a in rows},
+            "spec": {k: rows[best][0][k] for k in ("arm", "kind", "level", "kappa", "scale")},
+            "new": best != main_lock["selected"][str(skew)]["best_visible"]["arm"]}
+    PH_LOCK.write_text(json.dumps(out, indent=1))
+    return out
 
 
 # ---------------------------------------------------------------- lock
@@ -227,11 +277,12 @@ def main(argv=None):
     except OSError:
         commit, dirty = "", True
     for which in argv:
-        if which == "lock":
-            print(json.dumps(lock(), indent=1))
+        if which in ("lock", "phlock"):
+            print(json.dumps(lock() if which == "lock" else phlock(), indent=1))
             continue
         specs = experiments(which)
-        path = Path("runs") / ("e14_select.jsonl" if which == "select" else f"{which}.jsonl")
+        path = Path("runs") / ({"select": "e14_select.jsonl", "phselect": "e14_phselect.jsonl"}
+                               .get(which, f"{which}.jsonl"))
         t0 = time.time()
         workers = int(os.environ.get("EVO_WORKERS", "0")) or None
         with mp.Pool(workers) as pool, path.open("w", encoding="utf-8") as f:
