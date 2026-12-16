@@ -767,7 +767,7 @@ the threat of concealment, more than concealment itself, that limits the charge.
 * The study was decided after E13's results were known.
 * The gate's advantage is only against budget-balanced instruments. In E13 the
   budget-breaking ambient tax was ahead of the untuned gate at skew 1.5
-  (−0.0026, inside the margin).
+  (by 0.0026, an interval that crosses the practical margin).
 * Concealment is modelled as a share of coupling chosen by the agent, at a
   fixed cost; a real operator might detect some of it, which E14 does not model.
 

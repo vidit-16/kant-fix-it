@@ -1009,7 +1009,7 @@ threat of concealment is what limits it.
 
 **Scope.** The gate's advantage is only against budget-balanced instruments. In
 E13 the ambient tax, which needs a treasury, was ahead of the gate at skew 1.5 by
-0.0026, inside the margin.
+0.0026, an interval that crosses the practical margin.
 
 ## 6. Decision log
 
