@@ -17,7 +17,7 @@ Project page: **[kant-fix-it-web.vercel.app](https://kant-fix-it-web.vercel.app)
 
 ## What came out
 
-Six pre-registered studies and a pre-registered corrected rerun, 4,810
+Seven pre-registered studies and a pre-registered corrected rerun, 5,010
 confirmatory run records (some shared between studies), two environments:
 
 * **The rule matters.** In a simulated interbank payment network, selfish
@@ -51,8 +51,17 @@ confirmatory run records (some shared between studies), two environments:
   settings tested. The registered kill criterion was met. Details:
   [REPORT §4.7](docs/REPORT.md), [PROJECT §5.14](docs/PROJECT.md).
 
-So: Kant can't fix it, but a well-chosen price can, and here even a
-budget-balanced charge can.
+* **One place the rule is needed (E14, pre-registered).** Tuning the Kantian
+  rule did not change that result. But if the operator can verify only
+  *visible* coupling, a balanced charge on it must stay low, or agents hide
+  their coupling, and at that level it barely deters shortcuts. With unequal
+  exposure the tuned Kantian rule then beat every budget-balanced instrument
+  tested, on all 20 seeds. Details: [REPORT §4.8](docs/REPORT.md),
+  [PROJECT §5.15](docs/PROJECT.md).
+
+So: Kant mostly can't fix it, and a well-chosen price usually can. The
+exception is narrow: the budget must balance, the harm's carrier can be
+hidden, and agents are unequally exposed.
 
 ![The ambient tax against the Kantian gate as exposure becomes unequal](runs/fig_e10.png)
 

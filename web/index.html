@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kant fix it</title>
-<meta name="description" content="Can a conscience stop self-improving AI agents from wrecking a shared system, or does it take a price? Play against the real agents from six pre-registered studies.">
+<meta name="description" content="Can a conscience stop self-improving AI agents from wrecking a shared system, or does it take a price? Play against the real agents from seven pre-registered studies.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kant-fix-it-web.vercel.app/">
@@ -37,7 +37,7 @@
   <section class="hero wrap" aria-labelledby="top-h">
     <div>
       <h1 id="top-h">Kant fix it.<span>A price can.</span></h1>
-      <p class="lead">Can a conscience stop self-improving AI agents from wrecking a shared system? Six pre-registered studies, thousands of simulated runs, and a game you can play against the real agents.</p>
+      <p class="lead">Can a conscience stop self-improving AI agents from wrecking a shared system? Seven pre-registered studies, thousands of simulated runs, and a game you can play against the real agents.</p>
       <div class="cta">
         <a class="btn" href="#game">Play against them</a>
         <a href="report/">Read the research</a>
@@ -201,17 +201,26 @@
       </div>
       <figure class="chart" id="chartEffort" data-title="Welfare saved compared with a conscience, when effort is off the books and transfers must balance"></figure>
     </article>
+
+    <article class="finding rise">
+      <div>
+        <h3>Unless they can hide it: then the conscience wins</h3>
+        <p>That charge works because the operator can see all of each agent's coupling. Suppose it can see only what agents choose to leave visible. Charge too much and every agent hides its coupling; charge little enough that hiding does not pay and the charge barely changes anything. With one module taking most of the incidents, a tuned conscience then beat every charge that balances, on all 20 seeds.</p>
+        <p>Pre-registered as a follow-up, decided after the previous study. Tuning the conscience did not change the previous result where coupling can be verified.</p>
+      </div>
+      <figure class="chart" id="chartVisible" data-title="Welfare saved compared with a tuned conscience, when transfers must balance"></figure>
+    </article>
   </section>
 
   <section class="honest" id="honest" aria-labelledby="honest-h">
     <div class="wrap">
       <h2 id="honest-h" class="rise">How it was kept honest</h2>
-      <p class="lead rise">Every study was written down and committed before it ran, including the rule that would decide whether the idea survived. It did not.</p>
+      <p class="lead rise">Every study was written down and committed before it ran, including the rule that would decide whether the idea survived. Mostly, it did not.</p>
       <div class="nums">
-        <div class="rise"><b data-count="6">6</b><span>studies, each pre-registered, plus a corrected rerun</span></div>
-        <div class="rise"><b data-count="4810">4,810</b><span>run records, scored on scenarios the agents never trained on</span></div>
+        <div class="rise"><b data-count="7">7</b><span>studies, each pre-registered, plus a corrected rerun</span></div>
+        <div class="rise"><b data-count="5010">5,010</b><span>run records, scored on scenarios the agents never trained on</span></div>
         <div class="rise"><b>7 of 29</b><span>predictions failed in the first five studies, reported as failed; every one registered since held</span></div>
-        <div class="rise"><b data-count="119">119</b><span>tests, and a browser engine checked against them</span></div>
+        <div class="rise"><b data-count="132">132</b><span>tests, and a browser engine checked against them</span></div>
       </div>
       <ol class="timeline" aria-label="Pre-registrations, each committed before its runs">
         <li class="rise"><b>Studies 1 to 6</b><small>Gates in a payment network</small><a href="https://github.com/vidit-16/kant-fix-it/commit/4d6ebe9">Frozen in 4d6ebe9</a></li>
@@ -221,6 +230,7 @@
         <li class="rise"><b>Study 11</b><small>Units of "the same change"</small><a href="https://github.com/vidit-16/kant-fix-it/commit/863f0b4">Frozen in 863f0b4</a></li>
         <li class="rise"><b>Study 12</b><small>Study 11 corrected</small><a href="https://github.com/vidit-16/kant-fix-it/commit/38d1e4f">Frozen in 38d1e4f</a></li>
         <li class="rise"><b>Study 13</b><small>Effort off the books, budget balanced</small><a href="https://github.com/vidit-16/kant-fix-it/commit/945b6ec">Frozen in 945b6ec</a></li>
+        <li class="rise"><b>Study 14</b><small>A tuned conscience; only visible coupling</small><a href="https://github.com/vidit-16/kant-fix-it/commit/466bfc2">Frozen in 466bfc2</a></li>
       </ol>
       <div class="failed">
         <h3 class="rise">Predictions that failed</h3>

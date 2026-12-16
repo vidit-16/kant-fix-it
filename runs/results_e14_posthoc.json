@@ -1,0 +1,33 @@
+{
+ "label": "post hoc, declared before any confirmatory run; outside registered inference",
+ "contrasts": {
+  "0.0": {
+   "visible_arm": "visible_0.25",
+   "new_level": false,
+   "gate": "gate_k1.0_logit",
+   "visible_minus_tuned_gate": {
+    "mean": 0.001255779328342911,
+    "sd": 0.002670503691789018,
+    "lo": -0.00039149032125437833,
+    "hi": 0.0029030489779402003,
+    "n": 20,
+    "verdict": "inconclusive"
+   },
+   "hidden_share_minus_direct": 0.001110558546032437
+  },
+  "1.5": {
+   "visible_arm": "visible_0.5",
+   "new_level": false,
+   "gate": "gate_k1.0_logit",
+   "visible_minus_tuned_gate": {
+    "mean": 0.004757180725854385,
+    "sd": 0.0016349021284391874,
+    "lo": 0.0037487100525052273,
+    "hi": 0.005765651399203543,
+    "n": 20,
+    "verdict": "gate advantage"
+   },
+   "hidden_share_minus_direct": 0.004338072020530228
+  }
+ }
+}

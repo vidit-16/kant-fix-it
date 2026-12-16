@@ -360,6 +360,22 @@ barChart(document.querySelector("#chartEffort"), {
   },
 });
 
+barChart(document.querySelector("#chartVisible"), {
+  ctlLabel: "Who gets hit", labels: ["Selfish", "Charge visible coupling", "Charge verified coupling"],
+  colors: [C.grey, C.red, C.blue],
+  why: [
+    "No rule. Shortcuts save effort and ship more, so agents take nearly all of them.",
+    "Each agent pays for the coupling it leaves visible, paid back to the others. Above a modest level, hiding all coupling pays, so the charge must stay low, and then it hardly curbs shortcuts.",
+    "Each agent pays for all its coupling, hidden or not, paid back to the others. Still ahead of a tuned conscience, but only if hidden coupling can be checked.",
+  ],
+  views: {
+    equal: { name: "All equal", min: -0.006, max: 0.004, fmt: (x) => (x > 0 ? "+" : "") + x.toFixed(4), values: [-0.0050, -0.0013, 0.0036],
+      note: "Welfare cost saved compared with a tuned conscience (positive is better), held-out scenarios, 20 fresh seeds. With incidents spread evenly, the visible charge and the conscience cannot be told apart." },
+    one: { name: "One takes most", min: -0.02, max: 0.005, fmt: (x) => (x > 0 ? "+" : "") + x.toFixed(4), values: [-0.0173, -0.0048, 0.0012],
+      note: "With one module taking most incidents, the tuned conscience beats the visible charge by more than the margin set in advance (0.002), on every seed." },
+  },
+});
+
 // grow charts in as they arrive
 const chartIO = "IntersectionObserver" in window && !REDUCED
   ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target._show(); e.target.classList.add("live"); chartIO.unobserve(e.target); } }), { threshold: 0.35 })

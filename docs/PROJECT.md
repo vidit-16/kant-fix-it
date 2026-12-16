@@ -2,7 +2,7 @@
 
 Single source of truth for decisions, evidence, status and open questions.
 Supersedes the handoff of 17 November 2026 where they conflict.
-Last updated: 23 November 2026 (corrections after an independent review, §5.12).
+Last updated: 16 December 2026 (E14, §5.15).
 Status: concluded.
 
 Related files: [PREREGISTRATION.md](PREREGISTRATION.md),
@@ -11,7 +11,9 @@ Related files: [PREREGISTRATION.md](PREREGISTRATION.md),
 [PREREGISTRATION_E10.md](PREREGISTRATION_E10.md),
 [PREREGISTRATION_E11.md](PREREGISTRATION_E11.md),
 [PREREGISTRATION_E12.md](PREREGISTRATION_E12.md),
-[PREREGISTRATION_E13.md](PREREGISTRATION_E13.md) (frozen protocols),
+[PREREGISTRATION_E13.md](PREREGISTRATION_E13.md),
+[PREREGISTRATION_E14.md](PREREGISTRATION_E14.md) and its
+[addendum](PREREGISTRATION_E14_ADDENDUM.md) (frozen protocols),
 [REPORT.md](REPORT.md) (final paper-style write-up), `runs/` (raw records,
 `results.json`, `results_e8.json`, `results_e9.json`, `results_e10.json`). The next-stage working
 notes of 17 November 2026 are folded into §7 and §9; that file is deleted.
@@ -43,7 +45,10 @@ notes of 17 November 2026 are folded into §7 and §9; that file is deleted.
 | Calibration and selection for E13 | 1 040 dev runs at `945b6ec`; comparators locked and committed at `d98ac2a` before any confirmatory run |
 | Confirmatory experiment E13 | Run, 380 confirmatory and 160 sensitivity runs, analysed (§5.14). **Kill criterion met: a budget-balanced direct charge beats the gate in both effort-on cells** |
 | Final write-up | REPORT.md rewritten as a standalone report; every number re-checked against regenerated results (18 November 2026) |
-| **Project status** | **Concluded again after E13 (D40)**; next step is the journal paper |
+| Pre-registration for E14 (tuned gate; charge on visible coupling only) | Frozen with code, analysis and tests at `466bfc2`, before any E14 run (D42) |
+| Selection for E14 | 720 dev runs; lock committed at `56ff104` with a post hoc check declared before confirmation; that check (80 runs, `aebf703`) changed nothing |
+| Confirmatory experiment E14 | Run, 200 runs, analysed (§5.15). **E13's verdict holds where load is verified; where only visible coupling is verified, the tuned gate beats every budget-balanced instrument at unequal exposure** |
+| **Project status** | **Concluded after E14 (D43)**; next step is the journal paper |
 | Language-model proposers | Not started, by decision (D29, §7) |
 | External replication, peer review | None |
 
@@ -57,7 +62,10 @@ review showed that equal output sharing, which is budget-balanced, does as
 well as the ambient tax in this model (§5.12, post hoc); and when agents bear
 private effort, which breaks that equivalence, a budget-balanced direct charge
 on verified shortcut load still beats the gate (E13, kill criterion met,
-§5.14). No novelty claim is made.
+§5.14). That holds when the gate is tuned; but where only visible coupling can
+be verified, a balanced charge must stay too low to deter concealment, and the
+tuned gate beats every budget-balanced instrument tested at unequal exposure
+(E14, §5.15). No novelty claim is made.
 
 ## 2. Direction taken, and why it differs from the handoff
 
@@ -934,6 +942,75 @@ Primary intervals are Bonferroni familywise 95 %, comparator − gate.
 budget-balanced settings with off-ledger effort (D40). The result depends on
 verified shortcut load; the contract, not selected, has no confirmatory estimate.
 
+### 5.15 E14 — a tuned gate, and a charge that sees only visible coupling (pre-registered)
+
+Protocol [PREREGISTRATION_E14.md](PREREGISTRATION_E14.md), frozen with code
+(`src/evortgs/e14.py`), analysis (`src/evortgs/analysis_e14.py`) and tests at
+`466bfc2`. Decided after E13's results were known, to answer the two main
+limitations of E13: the gate was not tuned, and the direct charge assumes hidden
+coupling is verified. E13's code is unchanged; E14's code reproduces E13's gate
+and direct-charge records bit for bit (tested).
+
+* Selection: 720 dev runs at `466bfc2`, none dirty; lock `runs/e14_lock.json`
+  committed at `56ff104` before any confirmatory run.
+* **Post hoc check, declared before confirmation**
+  ([PREREGISTRATION_E14_ADDENDUM.md](PREREGISTRATION_E14_ADDENDUM.md), `56ff104`).
+  The visible charge collapsed into full concealment from level 1 up, and the
+  registered grid skipped 0.5–1. Levels 0.6 and 0.7 (80 dev runs, `aebf703`)
+  were worse at both skews, so the registered picks stood and no extra arm ran.
+* Confirmatory records `runs/E14.jsonl` (200), all at `aebf703`, none dirty;
+  seeds 4000–4019; holdout indices 2 000 000–2 000 099 in each family. Results
+  `runs/results_e14.json`.
+
+**Locked on dev data.**
+* Tuned gate: κ = 1 on the logit scale at both skews (κ = 0.5 was worse everywhere).
+* Visible-only comparator: the visible charge at 0.25 (skew 0) and 0.5 (skew 1.5);
+  it beat equal output sharing in both cells. No pick at a grid edge.
+* From level 1 up, the visible charge made agents hide all coupling (hidden
+  share 1.00) and cost rose to 0.37 and 0.35. One agent's private saving from
+  full concealment turns positive between levels 0.5 and 0.75 at both skews.
+
+**Invariants**, all held: balance residual 7 × 10⁻¹⁵; 16 000 search
+simulations per run.
+
+| Test | Outcome |
+|---|---|
+| A, skew 0: direct 2 − tuned gate | −0.0036 (−0.0045 to −0.0027), **comparator advantage** |
+| A, skew 1.5: direct 1 − tuned gate | −0.0012 (−0.0024 to −0.0001), inconclusive |
+| B, skew 0: visible 0.25 − tuned gate | +0.0013 (−0.0004 to +0.0029), inconclusive |
+| B, skew 1.5: visible 0.5 − tuned gate | **+0.0048 (+0.0037 to +0.0058), gate advantage** |
+| T1 visible charge induces concealment | Held, +0.0027 hidden share, p_Holm = 0.002 |
+| T2 tuning helps the gate | Held, +0.0007 (0.0015 at skew 1.5, none at skew 0), p_Holm = 0.004 |
+| P1 tuned gate at skew 1.5 is not E13's gate | Held (logit scale) |
+| P2 T1 holds | Held |
+
+Primary intervals are Bonferroni familywise 95 %, comparator − tuned gate.
+
+**Decisions under the registered rules.**
+* **Q1.** E13's kill criterion holds for the tuned gate (upper bounds −0.0027 and
+  −0.0001): where shortcut load is verified, the line stays closed. E13's ranking
+  is not robust to tuning in every cell: at skew 1.5 the direct charge stays
+  ahead, but no longer clearly beyond the margin.
+* **Q2.** Where only visible coupling can be verified, the tuned gate has a
+  role at unequal exposure (skew 1.5). It was ahead on all 20 seeds and in all
+  five scenario families. At skew 0 the result is inconclusive and mixed by
+  family.
+
+**Why.** A visible charge high enough to curb shortcuts makes hiding them
+pay, so it must stay low, and a low charge barely moves behaviour: mean
+shortcut intensity 0.91–0.93 under it at skew 0 (gate 0.63–0.65) and 0.81–0.90 at skew 1.5
+(gate 0.67–0.88). The concealment it actually induced was small (T1); the
+threat of concealment is what limits it.
+
+**Descriptive.** Cost at skew 0 / 1.5: private 0.2402 / 0.2001; E13's gate
+0.2351 / 0.1843; tuned gate 0.2352 / 0.1827; direct 0.2316 / 0.1815; visible
+0.2364 / 0.1875. Share of agents worse off than going private: tuned gate 33 % /
+8 %; direct 0 % / 18 %; visible 13 % / 2 %.
+
+**Scope.** The gate's advantage is only against budget-balanced instruments. In
+E13 the ambient tax, which needs a treasury, was ahead of the gate at skew 1.5 by
+0.0026, inside the margin.
+
 ## 6. Decision log
 
 | ID | Question | Resolution |
@@ -978,6 +1055,8 @@ verified shortcut load; the contract, not selected, has no confirmatory estimate
 | D39 | Reopen the research? | Yes, for one pre-registered study, E13: off-ledger effort breaks the pooling/ambient equivalence, so the gate is compared again with the strongest tested budget-balanced transfers (tuned pooling, a direct load charge with balanced rebate, a centred externality contract) and separately with the ambient tax. Calibration, selection and confirmation are staged; fresh seeds 3000-3019 and a fresh holdout block. Owner's decision, 23 November 2026 |
 | D40 | Does the gate beat budget-balanced transfers when effort is off the ledger? | No (E13, pre-registered, `945b6ec`/`d98ac2a`). Equal sharing falls behind the gate as predicted, but a tuned direct charge on verified shortcut load with equal rebate beats the gate by 0.0030 and 0.0034; the kill criterion is met and the line closes again. Next: the journal paper |
 | D41 | Does the five-database pass change the gap or the results? | No. 110 works, all checked to exist; the matched adaptive gate-versus-balanced-transfer comparison was not found. Roemer and Silvestre (2023) and Zheng et al. (2022) to be cited in the paper as the closest prior work (§3.5) |
+| D42 | Run E14? | Yes, owner's decision, 15–16 December 2026: one pre-registered study answering E13's two main limitations, an untuned gate and a charge that assumes hidden coupling is verified. Frozen at `466bfc2` |
+| D43 | Does tuning the gate, or verifying only visible coupling, change E13's answer? | Tuning: no; E13's kill criterion holds (E14, Q1). Visible coupling only: yes; at unequal exposure the tuned gate beats every budget-balanced instrument tested, by 0.0048 (0.0037 to 0.0058), because a visible charge strong enough to bind is evaded by concealment (Q2). Against a budget-breaking ambient tax the gate still has no advantage (E13) |
 | D37 | Unequal noise filters across gates? | No issue. With `min_t = 0` in every confirmatory study no gate filters; E7 used only gates that apply the filter. Raised while checking the review and retracted |
 
 ## 7. Unresolved questions and next steps
@@ -992,13 +1071,16 @@ After the independent review (§5.12) E11 was corrected and rerun as E12
 up the first candidate below ([PREREGISTRATION_E13.md](PREREGISTRATION_E13.md), D39).
 Its kill criterion was met (§5.14, D40): with private effort, a budget-balanced
 direct charge still beats the gate, so that candidate no longer reopens the line.
+E14 (§5.15, D43) then confirmed that result for a tuned gate, and found the
+gate's one role: budget-balanced settings where only visible coupling can be
+verified, with unequal exposure.
 
 What would reopen the line, none of it planned:
 
 * ~~Agents with private costs outside the shared ledger.~~ Tested in E13
   (§5.14): equal sharing does fall behind the gate, but a direct charge on
-  verified shortcut load does not. A remaining variant is effort where the
-  load itself cannot be verified.
+  verified shortcut load does not. The variant where the load cannot be
+  verified was tested in E14 (§5.15): there the gate wins at unequal exposure.
 * **Risk-averse agents facing a noisy ambient charge**, or **collusion**
   against it: the classic objections to ambient taxes, which E9 and E10
   exclude by construction. The only remaining test that could give gates a
