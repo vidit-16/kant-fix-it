@@ -15,6 +15,11 @@ an operator could charge instead.
 
 Project page: **[kant-fix-it-web.vercel.app](https://kant-fix-it-web.vercel.app)**
 
+Paper: *Universalized policy updates versus budget-balanced transfers:
+verification decides* (E13 and E14), submitted to Autonomous Agents and
+Multi-Agent Systems, December 2026; not yet peer reviewed. Archived release:
+[doi:10.5281/zenodo.25539905](https://doi.org/10.5281/zenodo.25539905).
+
 ## What came out
 
 Seven pre-registered studies and a pre-registered corrected rerun, 5,010
@@ -75,9 +80,9 @@ hidden, and agents are unequally exposed.
   scored on held-out scenario families never seen during evolution.
 * Failed predictions are reported as failed: 7 of 29 registered predictions
   in E1–E11 failed, six outright and one in part. Every prediction registered
-  for E12 and E13 held.
+  for E12 and E13 held, as did both directional predictions registered for E14.
 * Analysis scripts regenerate every reported number exactly from the stored
-  records; 94 tests cover accounting, determinism and protocol isolation. An
+  records; 132 tests cover accounting, determinism and protocol isolation. An
   independent reviewer re-ran 120 headline runs and reproduced them exactly.
 
 ## Read more
@@ -90,7 +95,9 @@ hidden, and agents are unequally exposed.
 * Protocols, each frozen before its runs:
   [E1–E6](docs/PREREGISTRATION.md), [E8](docs/PREREGISTRATION_E8.md),
   [E9](docs/PREREGISTRATION_E9.md), [E10](docs/PREREGISTRATION_E10.md),
-  [E11](docs/PREREGISTRATION_E11.md), [E12](docs/PREREGISTRATION_E12.md).
+  [E11](docs/PREREGISTRATION_E11.md), [E12](docs/PREREGISTRATION_E12.md),
+  [E13](docs/PREREGISTRATION_E13.md), [E14](docs/PREREGISTRATION_E14.md)
+  (with its [post hoc addendum](docs/PREREGISTRATION_E14_ADDENDUM.md)).
 
 Both environments are simulators only. No real payment system, codebase,
 data or money is involved, and the results say nothing about any real system.
@@ -117,9 +124,15 @@ uv run python -m evortgs.e13 calib lock
 uv run python -m evortgs.e13 select lock   # commit runs/e13_lock.json before continuing
 uv run python -m evortgs.e13 E13 E13sens
 uv run python -m evortgs.analysis_e13
+uv run python -m evortgs.e14 select lock   # commit runs/e14_lock.json before continuing
+uv run python -m evortgs.e14 E14
+uv run python -m evortgs.analysis_e14
+uv run python -m evortgs.e14 phselect phlock   # post hoc check, declared before confirmation
+uv run python -m evortgs.analysis_e14_posthoc
 ```
 
-The full set takes about five and a half hours on a laptop. On a machine with little free
+E1–E13 take about five and a half hours on a laptop; E14 adds its selection and
+confirmation runs. On a machine with little free
 memory, set `EVO_WORKERS=4 OPENBLAS_NUM_THREADS=1`.
 
 ## Layout
@@ -140,6 +153,11 @@ runs/                          one JSON line per run, results and figures
 ```
 
 The Python package keeps its working name, `evortgs`.
+
+## Cite
+
+Cite the archived release, [doi:10.5281/zenodo.25539905](https://doi.org/10.5281/zenodo.25539905);
+[CITATION.cff](CITATION.cff) has the details.
 
 ## Licence
 

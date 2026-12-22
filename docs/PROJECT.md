@@ -1129,6 +1129,11 @@ uv run python -m evortgs.e13 calib lock
 uv run python -m evortgs.e13 select lock   # commit runs/e13_lock.json before continuing
 uv run python -m evortgs.e13 E13 E13sens
 uv run python -m evortgs.analysis_e13
+uv run python -m evortgs.e14 select lock   # commit runs/e14_lock.json before continuing
+uv run python -m evortgs.e14 E14
+uv run python -m evortgs.analysis_e14
+uv run python -m evortgs.e14 phselect phlock   # post hoc check, declared before confirmation
+uv run python -m evortgs.analysis_e14_posthoc
 ```
 
 E1–E8 take about 90 minutes on eight logical cores; E9 took 90 minutes and
