@@ -1,0 +1,21 @@
+{
+  "title": "Kant fix it: code, pre-registrations and run records for 'Universalized policy updates versus budget-balanced transfers: verification decides'",
+  "upload_type": "software",
+  "description": "Simulation and analysis code, pre-registered protocols, selection locks, raw run records and analysis outputs for fourteen studies (seven pre-registered) comparing a universalization (Kantian) acceptance gate with prices and budget-balanced transfers among self-improving agents. Every reported number regenerates deterministically from the stored run records.",
+  "creators": [
+    {
+      "name": "Choudhary, Vidit",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "multi-agent learning",
+    "mechanism design",
+    "budget balance",
+    "Kantian equilibrium",
+    "technical debt",
+    "pre-registration"
+  ],
+  "access_right": "open"
+}

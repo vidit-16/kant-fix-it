@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Kant fix it: code, pre-registrations and run records"
+authors:
+  - family-names: Choudhary
+    given-names: Vidit
+    affiliation: Independent researcher
+license: MIT
+repository-code: "https://github.com/vidit-16/kant-fix-it"
+url: "https://kant-fix-it-web.vercel.app"
+keywords:
+  - multi-agent learning
+  - mechanism design
+  - budget balance
+  - Kantian equilibrium
+  - pre-registration
