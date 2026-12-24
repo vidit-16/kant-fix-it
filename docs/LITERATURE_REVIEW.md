@@ -51,7 +51,7 @@ process mean the derivation is an approximation for this model.
 The nearest published statements should be cited as context, not as the source of the result:
 
 - **Sher (2020)** shows that all three Kantian equilibrium types can be inefficient in an asymmetric-technology game. He also notes that the concept "enjoins solidarity among those who can cooperate" while ignoring bystanders ([Sher 2020, EJPE 13(2)](https://ejpe.org/journal/article/download/514/353/1232) [full]).
-- **Sloev and Lianos (2026)** show that under high endowment inequality the poor agent may prefer Nash to multiplicative Kantian. Their heterogeneity is in endowment, not exposure ([arXiv:2606.21931](https://arxiv.org/abs/2606.21931) [abstract]).
+- **Sloev and Lianos (2026)** show that when endowments are very unequal, the poorer agent can do better under Nash equilibrium than under multiplicative Kantian equilibrium. Their heterogeneity is in endowment, not exposure ([arXiv:2606.21931](https://arxiv.org/abs/2606.21931) [abstract]).
 - **Eichner and Pethig (2022)** find type-specific, sub-Pigouvian efficient taxes when agents differ in morality ([IDEAS](https://ideas.repec.org/p/ces/ceswps/_8749.html) [abstract]).
 - **Vallentyne (2020)** restates efficiency for symmetric, strictly monotone games ([EJPE](https://ejpe.org/journal/article/download/502/354/1233) [partial]).
 
@@ -319,8 +319,8 @@ Each DOI was checked in Crossref; contents below are from the abstracts only.
 
 * **Willis, Du, Leibo and Luck (2024)**, *Resolving social dilemmas with minimal
   reward transfer*, Auton. Agents Multi-Agent Syst. 38, 49
-  (doi:10.1007/s10458-024-09675-4). Redistributes rewards among agents so that
-  a social-welfare optimum becomes a dominant strategy, and measures how much
+  (doi:10.1007/s10458-024-09675-4). Redistributes rewards among agents until
+  playing the welfare-maximizing profile is dominant for each of them, and measures how much
   of its own reward each agent can keep. Directly relevant to the equal
   output-sharing result (REPORT §4.6): budget-balanced transfers, not only
   budget-breaking taxes, can align incentives.
