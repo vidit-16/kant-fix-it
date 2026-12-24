@@ -16,8 +16,8 @@ an operator could charge instead.
 Project page: **[kant-fix-it-web.vercel.app](https://kant-fix-it-web.vercel.app)**
 
 Paper: *Universalized policy updates versus budget-balanced transfers:
-verification decides* (E13 and E14), submitted to Autonomous Agents and
-Multi-Agent Systems, December 2026; not yet peer reviewed. Archived release:
+verification decides* (E13 and E14), December 2026; not yet peer reviewed.
+A revised version is in preparation. Archived release:
 [doi:10.5281/zenodo.25539905](https://doi.org/10.5281/zenodo.25539905).
 
 ## What came out
